@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Full 401/403 Burp extension v1.8.
+# 401/403 Bypass Extension v1.8.
 # Author: Shantanu Saxena | Coded with DeepSeek.
 # Baseline-first, proxy-selection driven, rate-limited, possible-bypass only.
 from __future__ import print_function
@@ -54,7 +54,7 @@ class Log(object):
 VERSION = '1.8'
 AUTHOR = 'Shantanu Saxena'
 CREDITS = 'Coded with DeepSeek'
-TOOL_NAME = '401/403 Full Bypass Engine'
+TOOL_NAME = '401/403 Bypass Extension'
 
 DEFAULT_VERBS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD',
                  'OPTIONS', 'TRACE', 'INVENTED', 'ABC', 'CONNECT', 'DEBUG']

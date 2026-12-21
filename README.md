@@ -1,4 +1,4 @@
-# 401/403 Full Bypass Engine
+# 401/403 Bypass Extension
 
 A Burp Suite extension (Python/Jython) for automated, baseline-first testing of
 **401 Unauthorized** and **403 Forbidden** authorization bypasses. Select
