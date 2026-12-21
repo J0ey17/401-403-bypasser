@@ -1,0 +1,22 @@
+<p>401/403 Full Bypass Engine is a Burp Suite extension that automates baseline-first testing for 401 Unauthorized and 403 Forbidden authorization bypasses. It takes requests you select in Burp, generates focused bypass variants, sends them through Burp with configurable rate limiting, and flags responses that differ meaningfully from the baseline.</p>
+
+<h2>Features</h2>
+<ul>
+	<li>Baseline-first comparison so only responses that look like possible bypasses are surfaced.</li>
+	<li>Toggleable payload groups covering special paths, path normalization, segment encoding, API versions, framework paths, the Agartha 403 corpus, headers, auth/token checks, HTTP verbs and framework probes.</li>
+	<li>Queue multiple requests from Proxy history, Repeater and other message editors.</li>
+	<li>Configurable rate limiting, request cap, findings search/status filters and baseline/variant viewers.</li>
+	<li>Export results to HAR for reporting.</li>
+</ul>
+
+<h2>Usage</h2>
+<ol>
+	<li>Right-click selected requests in Burp and choose "Send to Authorization-Check Engine".</li>
+	<li>Open the "401/403 v1.8" tab, choose rate limits and payload groups, and click Run.</li>
+	<li>Review the Findings tab and export the results as a HAR file.</li>
+</ol>
+
+<h2>Requirements</h2>
+<p>Requires Burp Suite Professional or Community with Python (Jython) extension support. No third-party Python packages are needed.</p>
+
+<p>Use this extension only against systems you are authorized to test. It sends real HTTP requests through Burp.</p>

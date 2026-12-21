@@ -1,0 +1,13 @@
+Uuid: 24d25710b0954f788edaf08fce03311d
+ExtensionType: 2
+Name: 401/403 Full Bypass Engine
+RepoName: 401-403-bypasser
+ScreenVersion: 1.8
+SerialVersion: 1
+MinPlatformVersion: 0
+ProOnly: False
+Author: Shantanu Saxena
+ShortDescription: Baseline-first 401/403 authorization bypass tester with path, header, verb, auth and framework checks.
+EntryPoint: 401_403-Bypasser.py
+BuildCommand: 
+SupportedProducts: Pro, Community
