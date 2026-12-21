@@ -36,7 +36,7 @@ A Burp Suite extension that automates baseline-first testing for 401 Unauthorize
 ### Key features
 
 - Baseline-first comparison that surfaces only possible bypasses.
-- Toggleable payload groups including path normalization, special paths, API versions, framework paths, Agartha 403 corpus, headers, auth/token checks, verbs and framework probes.
+- Toggleable payload groups including special paths, 42 path normalization rules, API versions, 11 framework path tricks, Agartha 403 corpus, 79 header variants, 27 auth/token mutations, 12 HTTP verbs and 116 framework probes per origin. Every technique is documented in docs/TECHNIQUES.md.
 - Multiple queued requests, rate limiting, findings filters, request/response viewers and HAR export.
 
 ### Usage instructions

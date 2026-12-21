@@ -2,7 +2,7 @@
 
 A Burp Suite extension (Python/Jython) for automated, baseline-first testing of
 **401 Unauthorized** and **403 Forbidden** authorization bypasses. Select
-requests in Burp, send them to the engine, and it builds focused bypass variants
+requests in Burp, send them to the extension, and it builds focused bypass variants
 around path normalization, headers, HTTP verbs, authentication tokens, API
 versions and framework-specific paths.
 
@@ -16,14 +16,14 @@ versions and framework-specific paths.
   are flagged as possible bypasses.
 - **Toggleable payload groups:**
   - Special path (3)
-  - Path normalization (33)
-  - Segment case / encoding
-  - API version downgrade
+  - Path normalization (42)
+  - Segment case / encoding (up to 2 variants per path segment)
+  - API version downgrade (`v0`–`v4`, `beta`, `internal`, `latest`)
   - Framework path (11)
-  - Agartha 403 corpus
-  - Header checks (forwarded-for / rewrite style headers, etc.)
-  - Auth / token checks (401)
-  - HTTP verb checks
+  - Agartha 403 corpus (path boundary, suffix, encoding and extension variants)
+  - Header checks (79 variants: rewrite/IP/content-type/override rules, localhost-URL header values and `Host` removal)
+  - Auth / token checks (401) (27 variants)
+  - HTTP verb checks (12 verbs)
   - Framework probes (116 per origin, e.g. actuator, Docker, etcd paths)
 - **Queue multiple requests** from Proxy history, Repeater, Intruder or other
   message editors via the context-menu item **Send to Authorization-Check
@@ -35,6 +35,19 @@ versions and framework-specific paths.
   "Findings only" mode, and baseline/variant request/response viewers.
 - **Controls:** Estimate, Run, Stop, Clear Queue, Clear Results, Export HAR.
 - Runs on a background thread and stops cleanly when the extension is unloaded.
+
+## Bypass technique catalog
+
+Every technique currently implemented is documented with its rule ID, behavior
+and example in [`docs/TECHNIQUES.md`](docs/TECHNIQUES.md): all 42 path
+normalization rules, 11 framework path tricks, the Agartha 403 corpus marker
+and suffix lists, all 79 header variants, 27 auth/token mutations, 12 HTTP
+verbs and all 116 framework/sensitive-path probes, plus the response
+classification rules.
+
+This catalog describes what is currently configured — not every bypass that
+exists. Bypass techniques are open-ended, and new ones are added as they are
+found; contributions are welcome.
 
 ## Requirements
 
@@ -80,13 +93,14 @@ Burp Suite. There is no build step.
 - Each variant response is classified against the baseline. Responses that keep
   the baseline denial (for example 401/403 with no meaningful change) are hidden
   by default, while potential bypasses are shown in the findings table.
-- All HTTP traffic is sent through Burp's own request engine, so upstream
+- All HTTP traffic is sent through Burp's own HTTP stack, so upstream
   proxies, scope and project settings are respected.
 
 ## Project layout
 
 ```
 401_403-Bypasser.py   Single-file Burp Python/Jython extension
+docs/TECHNIQUES.md    Complete catalog of every implemented bypass technique
 BappManifest.bmf      BApp Store manifest
 BappDescription.html  BApp Store description fragment
 BAPP_SUBMISSION.md    Draft submission body for the BApp Store portal

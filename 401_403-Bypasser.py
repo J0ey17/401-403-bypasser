@@ -1178,7 +1178,7 @@ class BurpExtender(IBurpExtender, ITab, IContextMenuFactory,
         payload_group.setBorder(BorderFactory.createTitledBorder('Payload Groups'))
         payload_grid = JPanel(GridBagLayout())
         self.specialCheck = JCheckBox('Special path (3)', True)
-        self.normalizationCheck = JCheckBox('Normalization (33)', True)
+        self.normalizationCheck = JCheckBox('Normalization (42)', True)
         self.segmentCheck = JCheckBox('Segment case/encode', True)
         self.versionCheck = JCheckBox('Version', True)
         self.frameworkPathCheck = JCheckBox('Framework path (11)', True)
