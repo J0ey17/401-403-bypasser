@@ -11,6 +11,11 @@ The catalog is intentionally descriptive, not exhaustive: new bypass tricks
 are discovered regularly. Contributions that add new techniques are welcome
 — see [Adding a technique](#adding-a-technique).
 
+> **Agartha credit:** The Agartha 403 corpus and related techniques are
+> inspired by and adapted from [Agartha](https://github.com/volkandindar/agartha)
+> by **Volkan Dindar** ([@volkandindar](https://github.com/volkandindar)).
+> Standing on the shoulders of giants.
+
 ## Quick reference
 
 | UI payload group | Internal group | Techniques generated per request |
@@ -148,6 +153,10 @@ Spring Boot Actuator).
 | `spring-actuator-encoded-traversal` | Spring Actuator encoded traversal | `/api/v1/users/%2e%2e/%2e%2e/%2e%2e/actuator?id=1` |
 
 ## 6. Agartha 403 corpus (`agartha`)
+
+The Agartha 403 corpus and related techniques are inspired by and adapted from
+[Agartha](https://github.com/volkandindar/agartha) by **Volkan Dindar**
+([@volkandindar](https://github.com/volkandindar)).
 
 Generates a broad matrix of parser-differential variants around path segment
 boundaries, path endings, encoded characters and query-string suffixes.

@@ -20,7 +20,7 @@ versions and framework-specific paths.
   - Segment case / encoding (up to 2 variants per path segment)
   - API version downgrade (`v0`–`v4`, `beta`, `internal`, `latest`)
   - Framework path (11)
-  - Agartha 403 corpus (path boundary, suffix, encoding and extension variants)
+  - Agartha 403 corpus (inspired by and adapted from [Agartha](https://github.com/volkandindar/agartha) by Volkan Dindar)
   - Header checks (79 variants: rewrite/IP/content-type/override rules, localhost-URL header values and `Host` removal)
   - Auth / token checks (401) (27 variants)
   - HTTP verb checks (12 verbs)
@@ -112,6 +112,12 @@ CHANGELOG.md          Version history
 
 - **Author:** Shantanu Saxena ([@j0ey17](https://github.com/j0ey17))
 - **Coded by:** DeepSeek
+- **Agartha credit:** The Agartha 403 corpus and related bypass techniques are
+  inspired by and adapted from [Agartha](https://github.com/volkandindar/agartha)
+  by **Volkan Dindar** ([@volkandindar](https://github.com/volkandindar)).
+
+> Standing on the shoulders of giants — this extension exists thanks to work
+> like Agartha.
 
 ## License
 

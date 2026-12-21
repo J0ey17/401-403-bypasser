@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # 401/403 Bypass Extension v1.8.
 # Author: Shantanu Saxena | Coded with DeepSeek.
+# Agartha 403 corpus credit: Volkan Dindar (https://github.com/volkandindar/agartha).
 # Baseline-first, proxy-selection driven, rate-limited, possible-bypass only.
 from __future__ import print_function
 
@@ -54,6 +55,7 @@ class Log(object):
 VERSION = '1.8'
 AUTHOR = 'Shantanu Saxena'
 CREDITS = 'Coded with DeepSeek'
+AGARTHA_CREDIT = 'Agartha 403 corpus inspired by Volkan Dindar (https://github.com/volkandindar/agartha)'
 TOOL_NAME = '401/403 Bypass Extension'
 
 DEFAULT_VERBS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD',
@@ -491,6 +493,8 @@ def build_segment_attempts(target):
     return attempts
 
 
+# Agartha 403 corpus — inspired by and adapted from Agartha by Volkan Dindar
+# (https://github.com/volkandindar/agartha).
 def build_agartha_attempts(target):
     ctx = split_path_ctx(target['path'])
     path = ctx['clean']
@@ -1113,6 +1117,7 @@ class BurpExtender(IBurpExtender, ITab, IContextMenuFactory,
         try:
             callbacks.printOutput(TOOL_NAME + ' v' + VERSION)
             callbacks.printOutput('Author: ' + AUTHOR + ' | ' + CREDITS)
+            callbacks.printOutput(AGARTHA_CREDIT)
         except Exception:
             pass
 
