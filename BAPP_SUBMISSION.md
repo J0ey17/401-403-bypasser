@@ -26,9 +26,7 @@ Java 21 + Montoya API 2026.7 + Gradle; build with `./gradlew jar` (output `build
 
 ### Credits
 
-- Author: Shantanu Saxena (@J0ey17)
-- Coded by: DeepSeek
-- See repository CREDITS.md / README.md for acknowledgements and license.
+See [CREDITS.md](CREDITS.md) for complete credits, attribution and source references.
 
 ### Usage instructions
 

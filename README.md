@@ -156,7 +156,6 @@ including authentication headers and bodies; treat project files accordingly.
 
 ## Credits and license
 
-- **Author:** Shantanu Saxena ([@j0ey17](https://github.com/j0ey17))
-- **Coded by:** DeepSeek
-- **Agartha credit:** Volkan Dindar ([@volkandindar](https://github.com/volkandindar)) — Agartha 403 corpus
-- MIT License; see `LICENSE`.
+See [CREDITS.md](CREDITS.md) for complete credits, attribution and source references.
+
+Released under the MIT License; see [LICENSE](LICENSE).
