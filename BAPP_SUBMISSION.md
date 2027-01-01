@@ -6,6 +6,10 @@ https://github.com/J0ey17/401-403-bypasser
 
 2.7.0
 
+### Contact details
+
+testing4bugs00@gmail.com
+
 ### Extension overview
 
 A Java 21 + Montoya API 2026.7 Burp Suite extension that automates baseline-first testing for 401 Unauthorized and 403 Forbidden authorization bypasses. It queues requests from Burp, generates catalog-driven path, header, verb, auth and framework/CVE bypass variants from a unified deduped repertoire, sends them through Burp with rate limiting and target-scope checks, and stores each execution as a persisted dashboard Run containing all results and full request/response evidence.
