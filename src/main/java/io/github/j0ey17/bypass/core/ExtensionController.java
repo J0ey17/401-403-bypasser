@@ -13,7 +13,6 @@ import io.github.j0ey17.bypass.ui.CatalogueWindow;
 import io.github.j0ey17.bypass.ui.CreditsWindow;
 import io.github.j0ey17.bypass.ui.MainPanel;
 import io.github.j0ey17.bypass.ui.SettingsPanel;
-import io.github.j0ey17.bypass.ui.SettingsWindow;
 import io.github.j0ey17.bypass.ui.UiDialogs;
 
 import javax.swing.SwingUtilities;
@@ -34,7 +33,6 @@ public final class ExtensionController {
     private final SettingsPanel settingsPanel;
     private final List<RequestTemplate> queue = new ArrayList<>();
     private MainPanel mainPanel;
-    private SettingsWindow settingsWindow;
     private CatalogueWindow catalogueWindow;
     private CreditsWindow creditsWindow;
     private volatile boolean queueDedupeEnabled = false;
@@ -48,6 +46,26 @@ public final class ExtensionController {
         this.settingsPanel = new SettingsPanel(() -> {
         });
         this.settingsPanel.load(settingsStore.load());
+        this.settingsPanel.saveButton().addActionListener(e -> saveSettingsFromPanel());
+        this.settingsPanel.resetButton().addActionListener(e -> {
+            ScanConfig defaults = ScanConfig.defaults();
+            this.settingsPanel.load(defaults);
+            settingsStore.save(defaults);
+        });
+    }
+
+    public SettingsPanel settingsPanel() {
+        return settingsPanel;
+    }
+
+    public void saveSettingsFromPanel() {
+        try {
+            ScanConfig config = settingsPanel.readConfig();
+            settingsPanel.load(config);
+            settingsStore.save(config);
+        } catch (IllegalArgumentException e) {
+            UiDialogs.warn(api, mainPanel, e.getMessage(), "Invalid settings");
+        }
     }
 
     public void setMainPanel(MainPanel mainPanel) {
@@ -144,13 +162,6 @@ public final class ExtensionController {
         return "Run";
     }
 
-    public void openSettings() {
-        if (settingsWindow == null) {
-            settingsWindow = new SettingsWindow(api, this, settingsPanel, settingsStore);
-        }
-        settingsWindow.showWindow(engine.isRunning());
-    }
-
     public void openCatalogue() {
         if (catalogueWindow == null) {
             catalogueWindow = new CatalogueWindow(api, settingsStore);
@@ -166,9 +177,7 @@ public final class ExtensionController {
     }
 
     public void setSettingsInputsEnabled(boolean enabled) {
-        if (settingsWindow != null) {
-            settingsWindow.setInputsEnabled(enabled);
-        }
+        settingsPanel.setInputsEnabled(enabled);
     }
 
     /** Optional queue-only dedupe: when enabled, new pushes are skipped if METHOD + URL already exists. */
@@ -439,9 +448,6 @@ public final class ExtensionController {
         } catch (Exception ignored) {
         }
         try {
-            if (settingsWindow != null) {
-                settingsWindow.dispose();
-            }
             if (catalogueWindow != null) {
                 catalogueWindow.dispose();
             }

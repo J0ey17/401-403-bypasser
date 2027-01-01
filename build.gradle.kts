@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "io.github.j0ey17.bypass"
-version = "2.6.2"
+version = "2.7.0"
 
 repositories {
     mavenCentral()

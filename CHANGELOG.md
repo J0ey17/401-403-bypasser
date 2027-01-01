@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.7.0] - 2027-01-01
+
+- **BApp review fix:** `SettingsPanel` now implements Montoya's
+  `burp.api.montoya.ui.settings.SettingsPanel` interface and is registered via
+  `api.userInterface().registerSettingsPanel(...)`. The standalone
+  `SettingsWindow` and toolbar Settings button were removed; configuration lives
+  in Burp's native Settings dialog.
+- **BApp review fix:** `BypassContextMenuProvider` now captures selected
+  `HttpRequestResponse` objects in `provideMenuItems(...)` and defers
+  `RequestTemplate.fromHttpRequest(...)` conversion to the action listener, so
+  menu construction stays lightweight for bulk selections.
+- Settings Save/Reset actions wired and persisted through `SettingsStore`.
+- `verifyCore` adds a check that `SettingsPanel` implements the Montoya settings
+  interface.
+- Version bump 2.7.0 (`BappManifest.bmf` ScreenVersion 2.7.0, SerialVersion 3).
+
 ## [2.6.2] - 2027-01-01
 
 - Cleaned up Settings UI hints: plain text examples (no HTML markup/tags shown).

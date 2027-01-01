@@ -1,4 +1,4 @@
-# Bypass technique repertoire — v2.6.2
+# Bypass technique repertoire — v2.7.0
 
 The extension now uses a single bundled JSON repertoire
 (`src/main/resources/io/github/j0ey17/bypass/rules/catalog.json`) as the source

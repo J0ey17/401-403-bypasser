@@ -1,7 +1,7 @@
 {
   "pack": {
-    "name": "bundled-v2.6.2",
-    "version": "2.6.2",
+    "name": "bundled-v2.7.0",
+    "version": "2.7.0",
     "updated": "2027-01-01",
     "description": "Unified 401/403 bypass repertoire: classic rules plus deduped source-derived techniques, clean categories and three scan levels."
   },

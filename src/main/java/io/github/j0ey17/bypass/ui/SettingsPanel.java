@@ -9,6 +9,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
+import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -25,9 +26,11 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /** Settings panel: rate/safety, scan level and segment combination mode. */
-public final class SettingsPanel extends JPanel {
+public final class SettingsPanel extends JPanel
+        implements burp.api.montoya.ui.settings.SettingsPanel {
 
     private final JTextField rateField = new JTextField("5", 8);
     private final JTextField delayField = new JTextField("0", 8);
@@ -135,6 +138,17 @@ public final class SettingsPanel extends JPanel {
         safeMethods.addActionListener(e -> edited());
         updateHint();
         updateCombinationHint();
+    }
+
+    @Override
+    public JComponent uiComponent() {
+        return this;
+    }
+
+    @Override
+    public Set<String> keywords() {
+        return Set.of("401", "403", "bypass", "authorization", "scan level",
+                "rate", "scope", "segment", "combination", "settings");
     }
 
     private JTextArea hintArea() {

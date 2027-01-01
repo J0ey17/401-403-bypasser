@@ -8,13 +8,13 @@
 	<li>Ruleset / Catalogue window generated from the catalog (search, category filter, scan levels, techniques, rules, sources and CVEs).</li>
 	<li>Findings table shows all rows by default, includes a Why column and classification reason/evidence detail with an optional side-by-side baseline vs variant comparison viewer. 400/405 low-confidence review classification included.</li>
 	<li>Safe defaults: target-scope enforcement, authorization confirmation dialog, safe-method verb filtering, sensitive-path probes only in In-Depth and bounded queue growth. Queue tab provides optional new-push deduplication by Method + URL (off by default); complete request deduplication can be handled by a separate pipeline extension.</li>
-	<li>Separate Settings window, Burp-native Request/Response viewer tabs, compact status bar.</li>
+	<li>Native Burp Settings panel (registered via registerSettingsPanel), Burp-native Request/Response viewer tabs, compact status bar.</li>
 </ul>
 
 <h2>Usage</h2>
 <ol>
 	<li>Right-click selected requests in Burp and choose "Send to Authorization-Check Engine".</li>
-	<li>Open the "401/403 v2.6.2" tab, review the Queue (optional Method+URL new-push dedupe toggle), open the Ruleset / Catalogue and Settings windows from the toolbar, choose Fast/Balanced/In-Depth Scan, then click Run and confirm the authorization dialog.</li>
+	<li>Open the "401/403 v2.7.0" tab, review the Queue (optional Method+URL new-push dedupe toggle), open the Ruleset / Catalogue window from the toolbar, choose settings in Burp's native Settings dialog (401/403 Bypass Extension panel), choose Fast/Balanced/In-Depth Scan, then click Run and confirm the authorization dialog.</li>
 	<li>Use the Runs dashboard to review live/past runs; select any row to inspect classification evidence and full request/response, optionally comparing with baseline. Save the Burp project to persist runs.</li>
 </ol>
 

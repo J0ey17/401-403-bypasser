@@ -12,7 +12,7 @@ public final class Bypass403Extension implements BurpExtension {
 
     /** Stable extension name used as persisted-data identity; do not change across releases. */
     public static final String NAME = "401/403 Bypass Extension";
-    public static final String VERSION = "2.6.2";
+    public static final String VERSION = "2.7.0";
     public static final String AUTHOR = "Shantanu Saxena";
     public static final String CREDITS = "Coded with DeepSeek";
     public static final String SUMMARY =
@@ -32,6 +32,7 @@ public final class Bypass403Extension implements BurpExtension {
         controller.setMainPanel(mainPanel);
 
         api.userInterface().registerSuiteTab("401/403 v" + VERSION, mainPanel);
+        api.userInterface().registerSettingsPanel(controller.settingsPanel());
         api.userInterface().registerContextMenuItemsProvider(
                 new BypassContextMenuProvider(api, controller));
         api.extension().registerUnloadingHandler(controller::shutdown);

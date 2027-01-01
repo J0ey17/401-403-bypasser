@@ -110,14 +110,12 @@ public final class MainPanel extends JPanel {
         catalogueButton.addActionListener(e -> controller.openCatalogue());
         JButton creditsButton = new JButton("Credits");
         creditsButton.addActionListener(e -> controller.openCredits());
-        JButton settingsButton = new JButton("Settings…");
-        settingsButton.addActionListener(e -> controller.openSettings());
 
-        // Left side: run controls + Settings. Right side: Ruleset / Catalogue + Credits.
+        // Left side: run controls. Right side: Ruleset / Catalogue + Credits.
+        // Extension settings live in Burp's native Settings dialog.
         toolbar.add(startButton);
         toolbar.add(stopButton);
         toolbar.add(estimateButton);
-        toolbar.add(settingsButton);
         toolbar.add(Box.createHorizontalGlue());
         toolbar.add(catalogueButton);
         toolbar.add(creditsButton);

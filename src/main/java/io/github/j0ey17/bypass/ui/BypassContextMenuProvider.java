@@ -5,7 +5,6 @@ import burp.api.montoya.http.message.HttpRequestResponse;
 import burp.api.montoya.ui.contextmenu.ContextMenuEvent;
 import burp.api.montoya.ui.contextmenu.ContextMenuItemsProvider;
 import io.github.j0ey17.bypass.core.ExtensionController;
-import io.github.j0ey17.bypass.model.RequestTemplate;
 
 import javax.swing.JMenuItem;
 import java.awt.Component;
@@ -43,31 +42,12 @@ public final class BypassContextMenuProvider implements ContextMenuItemsProvider
         if (messages.isEmpty()) {
             return List.of();
         }
-        // Capture immutable template snapshots now: selectedRequestResponses() objects
-        // should not be relied upon after the context-menu event has finished.
-        List<RequestTemplate> templates = new ArrayList<>();
-        int invalid = 0;
-        for (HttpRequestResponse exchange : messages) {
-            try {
-                if (exchange == null || exchange.request() == null) {
-                    invalid++;
-                    continue;
-                }
-                templates.add(RequestTemplate.fromHttpRequest(exchange.request()));
-            } catch (Exception e) {
-                invalid++;
-                api.logging().logToError("Failed to capture selected context-menu request", e);
-            }
-        }
-        int total = messages.size();
-        String label = invalid == 0
-                ? "Send to Authorization-Check Engine"
-                : "Send to Authorization-Check Engine (" + templates.size() + "/" + total + ")";
-        JMenuItem item = new JMenuItem(label);
-        List<RequestTemplate> capturedTemplates = List.copyOf(templates);
-        int capturedInvalid = invalid;
-        item.addActionListener(e -> controller.enqueueTemplates(
-                UiDialogs.parent(api, null), capturedTemplates, capturedInvalid, total));
+        // Capture the selected exchanges now, but defer RequestTemplate conversion
+        // until the user clicks the item so opening the context menu stays lightweight.
+        List<HttpRequestResponse> captured = List.copyOf(messages);
+        JMenuItem item = new JMenuItem("Send to Authorization-Check Engine");
+        item.addActionListener(e -> controller.enqueue(
+                UiDialogs.parent(api, null), captured));
         return List.of(item);
     }
 }

@@ -70,7 +70,7 @@ public final class VerificationMain {
 
     private static void verifyRuleCatalog() {
         RuleCatalog.Pack pack = RuleCatalog.bundled();
-        check(pack.version().equals("2.6.2"), "pack version");
+        check(pack.version().equals("2.7.0"), "pack version");
         checkEquals(pack.segmentTransforms().size(), 42, "segment transform count");
         checkEquals(pack.allTransformIds().size(), 42, "unique transform ids");
         checkEquals(pack.categories().size(), 14, "category count");
@@ -113,8 +113,11 @@ public final class VerificationMain {
                 "runtime catalogue display metadata has no Agartha credit text");
         check(!lowerMeta.contains("legacy"), "runtime catalogue has no legacy classifications");
         check(Bypass403Extension.NAME.equals("401/403 Bypass Extension")
-                && Bypass403Extension.VERSION.equals("2.6.2"),
+                && Bypass403Extension.VERSION.equals("2.7.0"),
                 "stable extension name and current version");
+        check(burp.api.montoya.ui.settings.SettingsPanel.class.isAssignableFrom(
+                io.github.j0ey17.bypass.ui.SettingsPanel.class),
+                "SettingsPanel integrates with Burp native settings");
         check(pack.transform("path.segment.encode.char.percent") != null, "known transform id");
         check(pack.transform("path.segment.encode.char.triple") != null, "new triple transform id");
         check(pack.categories().stream().noneMatch(c -> c.id().contains("legacy")), "no legacy category");

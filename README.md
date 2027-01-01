@@ -1,4 +1,4 @@
-# 401/403 Bypass Extension v2.6.2
+# 401/403 Bypass Extension v2.7.0
 
 Burp Suite extension (Java 21 + Montoya API 2026.7 + Gradle) for automated,
 baseline-first testing of **401 Unauthorized** and **403 Forbidden**
@@ -7,7 +7,19 @@ authorization bypasses.
 > Use only against systems you are authorized to test. The extension sends real
 > HTTP requests through Burp using the queued requests as templates.
 
-## What changed in 2.6.2
+## What changed in 2.7.0
+
+- **Native Burp settings panel:** `SettingsPanel` now implements the Montoya
+  `burp.api.montoya.ui.settings.SettingsPanel` interface and is registered via
+  `api.userInterface().registerSettingsPanel(...)`. Configuration lives in
+  Burp's native Settings dialog; the separate Settings window and toolbar button
+  were removed.
+- **Faster context menu:** selected requests are captured without converting them
+  to templates until **Send to Authorization-Check Engine** is clicked, keeping
+  right-click menu construction lightweight for bulk selections.
+- Version bump 2.7.0.
+
+## v2.6.2 features
 
 - **Settings UI cleanup:** scan-level and combination-mode help now uses plain text
   text areas (no HTML tags), with clear multi-line examples for Single/Pairwise/Full.
@@ -53,7 +65,7 @@ authorization bypasses.
   hop-by-hop stripping, expanded verbs, auth edge values and query toggles.
 - **Settings simplified:** rate/delay/max, scope, safe methods, scan level and
   segment combination mode. Existing extension identity
-  (`401/403 Bypass Extension`) is unchanged; version 2.6.2 appears in tab/window
+  (`401/403 Bypass Extension`) is unchanged; version 2.7.0 appears in tab/window
   titles, logs and docs.
 
 ## Payload/repertoire overview
@@ -81,7 +93,8 @@ authorization bypasses.
 
 ## UI layout
 
-- **Toolbar:** Run, Stop, Estimate; right-aligned Ruleset / Catalogue and Settings… windows.
+- **Toolbar:** Run, Stop, Estimate on the left; Ruleset / Catalogue and Credits on the right.
+  Extension settings live in Burp's native Settings dialog.
 - **Runs tab:** run history + selected run's results; no separate Findings tab.
   Filters: Search, Status, Show findings only (unchecked by default), Reset;
   counts label and hidden-rows notice; Classification & evidence panel; Burp
@@ -90,8 +103,9 @@ authorization bypasses.
   (Method + URL)` toggle (off by default).
 - **Ruleset / Catalogue window:** categories, scan levels, rules, segment
   transforms, sources/CVEs.
-- **Settings window:** rate limiting, scope/safety, scan level, segment
-  combination mode, Save/Reset (persisted via Preferences).
+- **Burp Settings panel:** rate limiting, scope/safety, scan level, segment
+  combination mode, Save/Reset (registered via `registerSettingsPanel`, persisted
+  via Preferences). Search for "401" or "403" in Burp Settings.
 - **Bottom status bar:** short state text + progress bar.
 
 ## Build
@@ -100,19 +114,19 @@ Requires JDK 21. Montoya API is `compileOnly`; `testImplementation` Montoya is
 only for compiling the verification harness and is not bundled.
 
 ```bash
-./gradlew jar         # build/libs/401-403-bypasser-2.6.2.jar
+./gradlew jar         # build/libs/401-403-bypasser-2.7.0.jar
 ./gradlew verifyCore  # pure-logic checks
 ```
 
-Output: `build/libs/401-403-bypasser-2.6.2.jar`
+Output: `build/libs/401-403-bypasser-2.7.0.jar`
 
 ## Load in Burp
 
 1. Build the JAR.
 2. In Burp: **Extensions → Installed → Add**.
-3. Select `401-403-bypasser-2.6.2.jar` and load it.
+3. Select `401-403-bypasser-2.7.0.jar` and load it.
 4. Check **Output** and **Errors** tabs for clean load logs.
-5. A new **401/403 v2.6.2** tab appears. **Save the Burp project** to persist
+5. A new **401/403 v2.7.0** tab appears. **Save the Burp project** to persist
    runs in the project file. Extension display name is stable
    `401/403 Bypass Extension`.
 
@@ -120,7 +134,8 @@ Output: `build/libs/401-403-bypasser-2.6.2.jar`
 
 1. Right-click one or more requests and choose **Send to Authorization-Check
    Engine**; review them in **Queue**.
-2. Open **Settings…** and choose Fast, Balanced or In-Depth Scan plus rate
+2. Open Burp's **Settings** dialog and select the **401/403 Bypass Extension**
+   settings panel to choose Fast, Balanced or In-Depth Scan plus rate
    limits/safety and segment combination mode. Open **Ruleset / Catalogue** to
    browse categories, techniques and rules.
 3. Click **Estimate** / **Run**; confirm the authorization dialog.
@@ -143,7 +158,7 @@ src/main/java/io/github/j0ey17/bypass/
   model/        RequestTemplate, Attempt, ScanResponse, ClassificationResult, ResultRecord, RetainedMessage, HttpBytes
   http/         RawRequestBuilder, BurpRequestSender
   ui/           MainPanel, RunsPanel, FindingsPanel, MessageViewerPanel, QueuePanel,
-                RulesetCataloguePanel, SettingsPanel, SettingsWindow, CatalogueWindow, StatusBar
+                RulesetCataloguePanel, SettingsPanel, CatalogueWindow, CreditsWindow, StatusBar
 src/test/java/.../VerificationMain.java   verifyCore harness
 docs/TECHNIQUES.md
 ```
