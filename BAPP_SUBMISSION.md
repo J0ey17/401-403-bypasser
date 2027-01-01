@@ -4,49 +4,34 @@ https://github.com/J0ey17/401-403-bypasser
 
 ### Version number
 
-1.8
-
-### Select additional compatible products and features
-
-- [ ] Community
-- [ ] DAST
-- [ ] Burp AI
-
-### Author display name
-
-Shantanu Saxena
-
-### Contact details (optional)
-
-_No response_
-
-### Discord username (optional)
-
-_No response_
-
-### I confirm that the following is true:
-
-- [ ] I have permission from all relevant persons to submit this extension to the BApp Store for public use, under the [terms and conditions of the EULA](https://portswigger.net/legal).
-- [ ] I have read and understood the [submission requirements for the BApp Store](https://portswigger.net/burp/documentation/desktop/extend-burp/extensions/creating/bapp-store-acceptance-criteria).
+2.6.2
 
 ### Extension overview
 
-A Burp Suite extension that automates baseline-first testing for 401 Unauthorized and 403 Forbidden authorization bypasses. It queues requests from Burp, generates toggleable path, header, verb, auth, version and framework-specific bypass variants, sends them through Burp with rate limiting, and highlights responses that differ from the baseline.
+A Java 21 + Montoya API 2026.7 Burp Suite extension that automates baseline-first testing for 401 Unauthorized and 403 Forbidden authorization bypasses. It queues requests from Burp, generates catalog-driven path, header, verb, auth and framework/CVE bypass variants from a unified deduped repertoire, sends them through Burp with rate limiting and target-scope checks, and stores each execution as a persisted dashboard Run containing all results and full request/response evidence.
 
 ### Key features
 
-- Baseline-first comparison that surfaces only possible bypasses.
-- Toggleable payload groups including special paths, 42 path normalization rules, API versions, 11 framework path tricks, Agartha 403 corpus, 79 header variants, 27 auth/token mutations, 12 HTTP verbs and 116 framework probes per origin. Every technique is documented in docs/TECHNIQUES.md.
-- Multiple queued requests, rate limiting, findings filters, request/response viewers and HAR export.
+- Baseline-first comparison that surfaces possible bypasses, interesting results, exposures and low-confidence 400/405 review cases with classification reason/evidence.
+- Unified catalog-driven repertoire (94 techniques, 42 segment transforms, 331 rules, 14 categories) executed by a generic rule engine with lazy streaming and per-template variant dedupe.
+- Three scan levels ranked by likelihood/cost/risk: Fast Scan, Balanced Scan (default) and In-Depth Scan (includes sensitive-path probes).
+- Runs dashboard persisted in the Burp project: every run keeps metadata, config snapshot, summary counts, every result row and full request/response bytes for all rows. Rename/delete/clear runs from the dashboard.
+- Ruleset / Catalogue window generated from the catalog (search, category filter, scan levels, techniques, rules, sources and CVEs).
+- Burp-native Request/Response viewer tabs with side-by-side baseline comparison; all rows shown by default.
+- Safe defaults: scope enforcement, confirmation dialog, safe-method verb filtering, probes only in In-Depth. Queue tab has optional new-push deduplication by Method + URL (off by default).
+
+### Build
+
+Java 21 + Montoya API 2026.7 + Gradle; build with `./gradlew jar` (output `build/libs/401-403-bypasser-2.6.2.jar`).
 
 ### Credits
 
 - Author: Shantanu Saxena (@J0ey17)
 - Coded by: DeepSeek
-- Agartha credit: The Agartha 403 corpus and related bypass techniques are inspired by and adapted from Agartha by Volkan Dindar (https://github.com/volkandindar/agartha).
+- See repository CREDITS.md / README.md for acknowledgements and license.
 
 ### Usage instructions
 
 1. Right-click selected requests in Burp and choose "Send to Authorization-Check Engine".
-2. Open the "401/403 v1.8" tab, configure rate limits and payload groups, and click Run.
-3. Review the Findings tab and select rows to inspect requests/responses or export a HAR file.
+2. Open the "401/403 v2.6.2" tab, review the Queue, open Ruleset / Catalogue and Settings from the toolbar, choose a scan level and click Run.
+3. Review the run in the Runs dashboard; select any row to inspect classification evidence and full retained request/response; save the Burp project to persist runs.

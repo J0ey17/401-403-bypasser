@@ -1,13 +1,13 @@
 Uuid: 24d25710b0954f788edaf08fce03311d
-ExtensionType: 2
+ExtensionType: 1
 Name: 401/403 Bypass Extension
 RepoName: 401-403-bypasser
-ScreenVersion: 1.8
-SerialVersion: 1
+ScreenVersion: 2.6.2
+SerialVersion: 2
 MinPlatformVersion: 0
 ProOnly: False
 Author: Shantanu Saxena
-ShortDescription: Baseline-first 401/403 authorization bypass tester with path, header, verb, auth and framework checks.
-EntryPoint: 401_403-Bypasser.py
-BuildCommand: 
+ShortDescription: Baseline-first 401/403 authorization bypass testing with a catalog-driven technique repertoire, Fast/Balanced/In-Depth scan levels, persistent runs and full request/response evidence.
+EntryPoint: build/libs/401-403-bypasser-2.6.2.jar
+BuildCommand: ./gradlew jar
 SupportedProducts: Pro, Community

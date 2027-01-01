@@ -1,24 +1,24 @@
-<p>401/403 Bypass Extension is a Burp Suite extension that automates baseline-first testing for 401 Unauthorized and 403 Forbidden authorization bypasses. It takes requests you select in Burp, generates focused bypass variants, sends them through Burp with configurable rate limiting, and flags responses that differ meaningfully from the baseline.</p>
+<p>401/403 Bypass Extension is a Burp Suite extension that automates baseline-first testing for 401 Unauthorized and 403 Forbidden authorization bypasses. It takes requests you select in Burp, generates focused bypass variants from a unified catalog-driven repertoire, sends them through Burp's Montoya HTTP stack with configurable rate limiting and target-scope checks, and flags responses that differ meaningfully from the baseline.</p>
 
 <h2>Features</h2>
 <ul>
 	<li>Baseline-first comparison so only responses that look like possible bypasses are surfaced.</li>
-	<li>Toggleable payload groups covering special paths, 42 path normalization rules, segment encoding, API versions, 11 framework path tricks, the Agartha 403 corpus, 79 header variants, 27 auth/token mutations, 12 HTTP verbs and 116 framework probes per origin. Every technique is documented with examples in docs/TECHNIQUES.md.</li>
-	<li>Queue multiple requests from Proxy history, Repeater and other message editors.</li>
-	<li>Configurable rate limiting, request cap, findings search/status filters and baseline/variant viewers.</li>
-	<li>Export results to HAR for reporting.</li>
+	<li>Unified declarative repertoire (94 techniques, 42 segment transforms, 331 rules, 14 clean categories) with lazy streaming, analytic counts, per-template variant dedupe and three scan levels: Fast Scan, Balanced Scan (default) and In-Depth Scan.</li>
+	<li>Runs dashboard: each scan run is persisted in the Burp project with status, config snapshot, counts, all result rows, classification reasons/evidence, baseline links and full retained request/response messages for every row. Rename, delete or clear runs from the dashboard.</li>
+	<li>Ruleset / Catalogue window generated from the catalog (search, category filter, scan levels, techniques, rules, sources and CVEs).</li>
+	<li>Findings table shows all rows by default, includes a Why column and classification reason/evidence detail with an optional side-by-side baseline vs variant comparison viewer. 400/405 low-confidence review classification included.</li>
+	<li>Safe defaults: target-scope enforcement, authorization confirmation dialog, safe-method verb filtering, sensitive-path probes only in In-Depth and bounded queue growth. Queue tab provides optional new-push deduplication by Method + URL (off by default); complete request deduplication can be handled by a separate pipeline extension.</li>
+	<li>Separate Settings window, Burp-native Request/Response viewer tabs, compact status bar.</li>
 </ul>
 
 <h2>Usage</h2>
 <ol>
 	<li>Right-click selected requests in Burp and choose "Send to Authorization-Check Engine".</li>
-	<li>Open the "401/403 v1.8" tab, choose rate limits and payload groups, and click Run.</li>
-	<li>Review the Findings tab and export the results as a HAR file.</li>
+	<li>Open the "401/403 v2.6.2" tab, review the Queue (optional Method+URL new-push dedupe toggle), open the Ruleset / Catalogue and Settings windows from the toolbar, choose Fast/Balanced/In-Depth Scan, then click Run and confirm the authorization dialog.</li>
+	<li>Use the Runs dashboard to review live/past runs; select any row to inspect classification evidence and full request/response, optionally comparing with baseline. Save the Burp project to persist runs.</li>
 </ol>
 
 <h2>Requirements</h2>
-<p>Requires Burp Suite Professional or Community with Python (Jython) extension support. No third-party Python packages are needed.</p>
+<p>Requires Burp Suite Professional or Community with Java 21 support. Built with Java 21 and Montoya API 2026.7; the Montoya API is supplied by Burp at runtime.</p>
 
-<p><strong>Agartha credit:</strong> The Agartha 403 corpus and related bypass techniques are inspired by and adapted from <a href="https://github.com/volkandindar/agartha">Agartha</a> by <strong>Volkan Dindar</strong> (<a href="https://github.com/volkandindar">@volkandindar</a>). Standing on the shoulders of giants.</p>
-
-<p>Use this extension only against systems you are authorized to test. It sends real HTTP requests through Burp.</p>
+<p>Use this extension only against systems you are authorized to test. It sends real HTTP requests through Burp. See repository CREDITS.md and README.md for acknowledgements and license.</p>

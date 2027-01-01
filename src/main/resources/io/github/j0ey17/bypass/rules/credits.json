@@ -1,0 +1,559 @@
+{
+  "schema": "401-403-bypass/credits/v1",
+  "version": "2.6.2",
+  "sections": [
+    {
+      "title": "Core",
+      "entries": [
+        {
+          "name": "401/403 Bypass Extension",
+          "author": "Shantanu Saxena (@j0ey17)",
+          "contribution": "Extension author and maintainer",
+          "url": "https://github.com/J0ey17/401-403-bypasser",
+          "license": "MIT License"
+        },
+        {
+          "name": "Implementation",
+          "author": "DeepSeek",
+          "contribution": "Coding and engineering assistance",
+          "url": "https://www.deepseek.com",
+          "license": "\u2014"
+        }
+      ]
+    },
+    {
+      "title": "Technique references & wikis",
+      "entries": [
+        {
+          "name": "HTTP 401/403 Authorization Bypasses (HackTricks)",
+          "author": "HackTricks",
+          "contribution": "Techniques / references (wiki)",
+          "url": "https://hacktricks.wiki/en/pentesting-web/403-and-401-bypasses.html",
+          "license": "CC BY-NC 4.0 (HackTricks site terms)",
+          "sourceId": "wiki-hacktricks-401-403"
+        },
+        {
+          "name": "403bypass.md payload list (Arcanum-Sec/hack_tips)",
+          "author": "Arcanum-Sec / jhaddix list",
+          "contribution": "Techniques / references (wiki)",
+          "url": "https://raw.githubusercontent.com/Arcanum-Sec/hack_tips/main/403bypass.md",
+          "license": "unspecified (GitHub repo, attribution required)",
+          "sourceId": "wiki-arcanum-403bypass"
+        }
+      ]
+    },
+    {
+      "title": "401/403 CLI & Go tools",
+      "entries": [
+        {
+          "name": "nomore403 \u2014 403/401 bypass tool (Go)",
+          "author": "devploit",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/devploit/nomore403/main/README.md",
+          "license": "MIT",
+          "sourceId": "tool-nomore403"
+        },
+        {
+          "name": "GoByPASS403 \u2014 WAF (HTTP 403/401) and URL parser bypass tool (Go)",
+          "author": "slicingmelon",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/slicingmelon/gobypass403/main/README.md",
+          "license": "MIT",
+          "sourceId": "tool-gobypass403"
+        },
+        {
+          "name": "byp4xx \u2014 40X/HTTP bypasser in Go",
+          "author": "lobuhi",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/lobuhi/byp4xx/main/README.md",
+          "license": "unspecified (GitHub repo)",
+          "sourceId": "tool-byp4xx"
+        },
+        {
+          "name": "bypass-403 \u2014 simple script for bypassing 403",
+          "author": "iamj0ker",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/iamj0ker/bypass-403/main/README.md",
+          "license": "unspecified (GitHub repo)",
+          "sourceId": "tool-bypass403-iamj0ker"
+        },
+        {
+          "name": "4-ZERO-3 \u2014 403/401 Bypass Methods + Bash Automation",
+          "author": "Dheerajmadhukar",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/Dheerajmadhukar/4-ZERO-3/main/README.md",
+          "license": "MIT",
+          "sourceId": "tool-4zero3"
+        },
+        {
+          "name": "403bypasser",
+          "author": "yunemse48",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/yunemse48/403bypasser/master/README.md",
+          "license": "MIT",
+          "sourceId": "tool-403bypasser-yunemse"
+        },
+        {
+          "name": "403jump \u2014 HTTP 403 bypass tool",
+          "author": "trap-bytes",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/trap-bytes/403jump/main/README.md",
+          "license": "MIT",
+          "sourceId": "tool-403jump"
+        },
+        {
+          "name": "BypassFuzzer \u2014 fuzz 401/403/404 pages for bypasses",
+          "author": "intrudir",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/intrudir/BypassFuzzer/main/README.md",
+          "license": "unspecified (GitHub repo)",
+          "sourceId": "tool-bypassfuzzer"
+        },
+        {
+          "name": "Forbidden-Buster \u2014 automate 401/403 bypass techniques",
+          "author": "Sn1r",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/Sn1r/Forbidden-Buster/main/README.md",
+          "license": "MIT",
+          "sourceId": "tool-forbidden-buster"
+        },
+        {
+          "name": "f403 \u2014 40x page bypass scanner (Go)",
+          "author": "carl1l",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/carl1l/f403/master/README.md",
+          "license": "unspecified (GitHub repo)",
+          "sourceId": "tool-f403"
+        },
+        {
+          "name": "bypass-403 (Go script)",
+          "author": "daffainfo",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/daffainfo/bypass-403/main/README.md",
+          "license": "MIT",
+          "sourceId": "tool-bypass403-daffainfo"
+        },
+        {
+          "name": "PT403BYPASS \u2014 testing tool for 401 and 403 bypass",
+          "author": "Penterep",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/Penterep/pt403bypass/main/README.md",
+          "license": "GPL-3.0",
+          "sourceId": "tool-pt403bypass"
+        },
+        {
+          "name": "403Bypasser \u2014 Go 403/401 bypass tool",
+          "author": "alperenkesk",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/alperenkesk/403Bypasser/main/README.md",
+          "license": "unspecified (GitHub repo)",
+          "sourceId": "tool-403bypasser-alperenkesk"
+        },
+        {
+          "name": "enumXFF \u2014 enumerate X-Forwarded-Headers IPs to bypass 403",
+          "author": "infosec-au",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/infosec-au/enumXFF/master/README.md",
+          "license": "unspecified (GitHub repo)",
+          "sourceId": "tool-enumxff"
+        },
+        {
+          "name": "universal-bypass \u2014 403/401 bypass tool",
+          "author": "0xAgun",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/0xAgun/universal-bypass/main/README.md",
+          "license": "GPL-3.0",
+          "sourceId": "tool-universal-bypass"
+        },
+        {
+          "name": "B1pass3r \u2014 Python 403/401 bypass tester",
+          "author": "nico989",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/nico989/B1pass3r/main/README.md",
+          "license": "MIT",
+          "sourceId": "tool-b1pass3r"
+        },
+        {
+          "name": "sidedoor \u2014 low-noise 403/401 access-control bypass scanner (Rust)",
+          "author": "slybrick",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/slybrick/sidedoor/main/README.md",
+          "license": "MIT",
+          "sourceId": "tool-sidedoor"
+        },
+        {
+          "name": "FBps \u2014 HTTP access control 401/403 bypass testing tool",
+          "author": "Uglybeard",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/Uglybeard/FBps/main/README.md",
+          "license": "MIT",
+          "sourceId": "tool-fbps"
+        },
+        {
+          "name": "forbidra \u2014 401/403 access restriction bypass tool",
+          "author": "radvansec",
+          "contribution": "Techniques / references (tool_cli)",
+          "url": "https://raw.githubusercontent.com/radvansec/forbidra/main/README.md",
+          "license": "unspecified (GitHub repo)",
+          "sourceId": "tool-forbidra"
+        }
+      ]
+    },
+    {
+      "title": "401/403 Burp / tool extensions",
+      "entries": [
+        {
+          "name": "403 Bypasser \u2014 Burp Suite extension",
+          "author": "PortSwigger / based on Orange Tsai talk",
+          "contribution": "Techniques / references (extension)",
+          "url": "https://raw.githubusercontent.com/PortSwigger/403-bypasser/main/README.md",
+          "license": "unspecified (PortSwigger BApp)",
+          "sourceId": "ext-403-bypasser-portswigger"
+        },
+        {
+          "name": "BurpSuite_403Bypasser",
+          "author": "sting8k",
+          "contribution": "Techniques / references (extension)",
+          "url": "https://raw.githubusercontent.com/sting8k/BurpSuite_403Bypasser/main/README.md",
+          "license": "unspecified (GitHub repo)",
+          "sourceId": "ext-burpsuite-403bypasser-sting8k"
+        },
+        {
+          "name": "URL Fuzzer - 401/403 Bypass Burp extension",
+          "author": "akenofu / PortSwigger BApp",
+          "contribution": "Techniques / references (extension)",
+          "url": "https://raw.githubusercontent.com/akenofu/URL_Fuzzer_401_403_Bypass/main/README.md",
+          "license": "unspecified (GitHub repo/BApp)",
+          "sourceId": "ext-url-fuzzer-401-403"
+        },
+        {
+          "name": "BypassFuzzer-Burp \u2014 Java Burp extension version",
+          "author": "intrudir",
+          "contribution": "Techniques / references (extension)",
+          "url": "https://raw.githubusercontent.com/intrudir/BypassFuzzer-Burp/main/README.md",
+          "license": "MIT",
+          "sourceId": "ext-bypassfuzzer-burp"
+        },
+        {
+          "name": "Agartha \u2014 Burp Suite extension (403 bypass corpus)",
+          "author": "Volkan Dindar",
+          "contribution": "Burp Suite extension (403 bypass corpus); original corpus inspiration",
+          "url": "https://raw.githubusercontent.com/volkandindar/agartha/main/README.md",
+          "license": "unspecified (GitHub repo/BApp)",
+          "sourceId": "ext-agartha"
+        },
+        {
+          "name": "401/403 Overrule \u2014 Burp Suite extension",
+          "author": "Faizan Kurawle (faizceh9860)",
+          "contribution": "Techniques / references (extension)",
+          "url": "https://raw.githubusercontent.com/faizceh9860/401-403-Overrule/main/README.md",
+          "license": "unspecified (GitHub repo)",
+          "sourceId": "ext-401-403-overrule"
+        },
+        {
+          "name": "BypassAuthz \u2014 Burp extension for 403 bypass",
+          "author": "thiennbd",
+          "contribution": "Techniques / references (extension)",
+          "url": "https://raw.githubusercontent.com/thiennbd/BypassAuthz/main/README.md",
+          "license": "unspecified (GitHub repo)",
+          "sourceId": "ext-bypassauthz"
+        },
+        {
+          "name": "403ByPass Burp Extensions (Java)",
+          "author": "BaizeSec",
+          "contribution": "Techniques / references (extension)",
+          "url": "https://raw.githubusercontent.com/BaizeSec/403ByPass/main/README.md",
+          "license": "unspecified (GitHub repo)",
+          "sourceId": "ext-403bypass-baizese"
+        },
+        {
+          "name": "bypasser \u2014 Burp Extension to find 403 bypasses",
+          "author": "simioni87",
+          "contribution": "Techniques / references (extension)",
+          "url": "https://raw.githubusercontent.com/simioni87/bypasser/main/README.md",
+          "license": "MIT",
+          "sourceId": "ext-bypasser-simioni"
+        }
+      ]
+    },
+    {
+      "title": "CVEs, vendor advisories & security reports",
+      "entries": [
+        {
+          "name": "Apache Shiro Security Reports (path normalization / auth bypass CVEs)",
+          "author": "Apache Software Foundation",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://shiro.apache.org/security-reports.html",
+          "license": "Apache-2.0",
+          "sourceId": "cve-shiro-security-reports"
+        },
+        {
+          "name": "CVE-2026-59414 \u2014 Spring Boot possible authorization bypass due to mismatched path normalization",
+          "author": "Spring / VMware",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://spring.io/security/cve-2026-59414",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-spring-2026-59414"
+        },
+        {
+          "name": "CVE-2026-22754 \u2014 Spring Security servlet path not included in XML authorization path matching",
+          "author": "Spring / VMware",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://spring.io/security/cve-2026-22754",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-spring-2026-22754"
+        },
+        {
+          "name": "CVE-2026-22753 \u2014 Spring Security servlet path not included in HttpSecurity#securityMatchers",
+          "author": "Spring / VMware",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://spring.io/security/cve-2026-22753",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-spring-2026-22753"
+        },
+        {
+          "name": "CVE-2026-22733 \u2014 Spring Boot authentication bypass under Actuator CloudFoundry endpoints",
+          "author": "Spring / VMware",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://spring.io/security/cve-2026-22733/",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-spring-2026-22733"
+        },
+        {
+          "name": "CVE-2026-22731 \u2014 Spring Boot authentication bypass under Actuator Health groups paths",
+          "author": "Spring / VMware",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://spring.io/security/cve-2026-22731/",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-spring-2026-22731"
+        },
+        {
+          "name": "CVE-2026-59378 \u2014 Spring Boot authentication bypass under Actuator Health endpoints on Jersey",
+          "author": "Spring / VMware",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://spring.io/security/cve-2026-59378",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-spring-2026-59378"
+        },
+        {
+          "name": "CVE-2023-34035 \u2014 Spring Security authorization rules misconfigured with multiple servlets",
+          "author": "Spring / VMware",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://spring.io/security/cve-2023-34035",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-spring-2023-34035"
+        },
+        {
+          "name": "CVE-2024-38821 \u2014 Authorization bypass of static resources in Spring WebFlux applications",
+          "author": "Spring / VMware",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://spring.io/security/cve-2024-38821",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-spring-2024-38821"
+        },
+        {
+          "name": "CVE-2022-22978 \u2014 Authorization bypass in RegexRequestMatcher",
+          "author": "Spring / VMware",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://spring.io/security/cve-2022-22978",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-spring-2022-22978"
+        },
+        {
+          "name": "CVE-2023-20860 \u2014 Spring Security mvcRequestMatcher authorization bypass",
+          "author": "Spring / VMware",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://spring.io/security/cve-2023-20860",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-spring-2023-20860"
+        },
+        {
+          "name": "CVE-2023-34034 \u2014 Spring Security WebFlux authorization bypass",
+          "author": "Spring / VMware",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://spring.io/security/cve-2023-34034",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-spring-2023-34034"
+        },
+        {
+          "name": "CVE-2023-20873 \u2014 Spring Boot Cloud Foundry Actuator authentication bypass",
+          "author": "Spring / VMware",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://spring.io/security/cve-2023-20873",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-spring-2023-20873"
+        },
+        {
+          "name": "CVE-2025-29927 / GHSA-f82v-jwr5-mffw \u2014 Authorization bypass in Next.js middleware",
+          "author": "Vercel",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-nextjs-2025-29927-advisory"
+        },
+        {
+          "name": "Postmortem on Next.js middleware bypass (CVE-2025-29927)",
+          "author": "Vercel",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://nextjs.org/blog/cve-2025-29927",
+          "license": "vendor blog (link + summary)",
+          "sourceId": "cve-nextjs-2025-29927-blog"
+        },
+        {
+          "name": "CVE-2026-138046 \u2014 Apache Tomcat authentication bypass via trailing slash on WebDAV methods",
+          "author": "Apache Software Foundation",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-138046",
+          "license": "CVE record (link + summary)",
+          "sourceId": "cve-tomcat-2026-138046"
+        },
+        {
+          "name": "CVE-2024-45216 \u2014 Apache Solr authentication bypass using fake URL path ending",
+          "author": "Apache Software Foundation",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2024-45216",
+          "license": "CVE record (link + summary)",
+          "sourceId": "cve-solr-2024-45216"
+        },
+        {
+          "name": "GHSA-g27c-7qjf-5qh4 \u2014 Authentication bypass through inconsistent request path normalization in Axelix Master",
+          "author": "Axelix Labs",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://github.com/axelixlabs/axelix/security/advisories/GHSA-g27c-7qjf-5qh4",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-axelix-ghsa-g27c"
+        },
+        {
+          "name": "GHSA-4pv9-5g97-574p \u2014 Middleware bypass via data requests and file-like paths with trailingSlash",
+          "author": "OpenNext",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://github.com/opennextjs/opennextjs-aws/security/advisories/GHSA-4pv9-5g97-574p",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-opennext-ghsa-4pv9"
+        },
+        {
+          "name": "GHSA-cp28-5662-543f \u2014 Traefik sanitizePath does not remove path-parameter dot-segments",
+          "author": "Traefik Labs",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://github.com/traefik/traefik/security/advisories/GHSA-cp28-5662-543f",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-traefik-ghsa-cp28"
+        },
+        {
+          "name": "GHSA-6jwx-7vp4-9847 \u2014 Traefik StripPrefixRegex auth bypass via Path/RawPath desync",
+          "author": "Traefik Labs",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://github.com/traefik/traefik/security/advisories/GHSA-6jwx-7vp4-9847",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-traefik-ghsa-6jwx"
+        },
+        {
+          "name": "CVE-2026-2880 / GHSA-8p85-9qpw-fwgw \u2014 @fastify/middie improper path normalization auth bypass",
+          "author": "Fastify",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://github.com/fastify/middie/security/advisories/GHSA-8p85-9qpw-fwgw",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-fastify-middie-ghsa-8p85"
+        },
+        {
+          "name": "CVE-2026-54281 / GHSA-6v32-fjc9-9qf6 \u2014 NestJS Fastify middleware bypass via trailing slash",
+          "author": "NestJS",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://github.com/nestjs/nest/security/advisories/GHSA-6v32-fjc9-9qf6",
+          "license": "vendor advisory (link + summary)",
+          "sourceId": "cve-nestjs-ghsa-6v32"
+        },
+        {
+          "name": "CVE-2026-2742 \u2014 Vaadin authentication bypass accessing /VAADIN without trailing slash",
+          "author": "Vaadin",
+          "contribution": "Techniques / references (cve_advisory)",
+          "url": "https://github.com/advisories/GHSA-rjgh-wgc7-m37j",
+          "license": "GitHub advisory (link + summary)",
+          "sourceId": "cve-vaadin-2026-2742"
+        }
+      ]
+    },
+    {
+      "title": "Research papers & talks",
+      "entries": [
+        {
+          "name": "Breaking Parser Logic! / How I Chained 4 Bugs into RCE (Orange Tsai, Black Hat USA 2018 case study)",
+          "author": "Orange Tsai",
+          "contribution": "Techniques / references (research_paper)",
+          "url": "https://blog.orange.tw/posts/2018-08-how-i-chained-4-bugs-features-into-rce-on-amazon/",
+          "license": "blog post; slides referenced",
+          "sourceId": "paper-orange-parser-logic"
+        },
+        {
+          "name": "Be Aware of What You Let Pass: Demystifying URL-based Authentication Bypass Vulnerability in Java Web Applications (CCS 2025)",
+          "author": "Zhang, Liu, Lin, Zhang (Fudan University)",
+          "contribution": "Techniques / references (research_paper)",
+          "url": "https://yuanxzhang.github.io/paper/uabscan-ccs25.pdf",
+          "license": "ACM paper PDF hosted by authors (link + summary)",
+          "sourceId": "paper-uabscan-ccs25"
+        }
+      ]
+    },
+    {
+      "title": "Blogs & technical write-ups",
+      "entries": [
+        {
+          "name": "Ultimate 401 and 403 bypass methods",
+          "author": "Vidoc Security Lab",
+          "contribution": "Techniques / references (blog)",
+          "url": "https://blog.vidocsecurity.com/blog/401-and-403-bypass-how-to-do-it-right",
+          "license": "blog (link + summary)",
+          "sourceId": "blog-vidoc-401-403"
+        },
+        {
+          "name": "Common 403 Bypasses Part 1",
+          "author": "Otterly",
+          "contribution": "Techniques / references (blog)",
+          "url": "https://ott3rly.com/common-403-bypasses-part-1/",
+          "license": "blog (link + summary)",
+          "sourceId": "blog-otterly-403-p1"
+        },
+        {
+          "name": "Common 403 Bypasses Part 2",
+          "author": "Otterly",
+          "contribution": "Techniques / references (blog)",
+          "url": "https://ott3rly.com/common-403-bypasses-part-2/",
+          "license": "blog (link + summary)",
+          "sourceId": "blog-otterly-403-p2"
+        },
+        {
+          "name": "403 Bypass: How to Get Past a 403 Forbidden or WAF Error",
+          "author": "Trickest",
+          "contribution": "Techniques / references (blog)",
+          "url": "https://trickest.com/blog/bypass-403-endpoints-with-trickest/",
+          "license": "blog (link + summary)",
+          "sourceId": "blog-trickest-403"
+        },
+        {
+          "name": "Exploiting HTTP parser inconsistencies",
+          "author": "Rafael da Costa Santos",
+          "contribution": "Techniques / references (blog)",
+          "url": "https://rafa.hashnode.dev/exploiting-http-parsers-inconsistencies",
+          "license": "blog (link + summary)",
+          "sourceId": "blog-rafa-http-parser"
+        },
+        {
+          "name": "How to Bypass 403 Forbidden: Headers, Methods, Paths",
+          "author": "Ostorlab",
+          "contribution": "Techniques / references (blog)",
+          "url": "https://blog.ostorlab.co/403-bypass.html",
+          "license": "blog (link + summary)",
+          "sourceId": "blog-ostorlab-403"
+        },
+        {
+          "name": "URL \u89e3\u6790\u5bfc\u81f4\u7684\u9274\u6743\u7ed5\u8fc7\u95ee\u9898\u63a2\u7a76 - SpringSecurity \u7bc7",
+          "author": "pwnull",
+          "contribution": "Techniques / references (blog)",
+          "url": "https://pwnull.github.io/2023/from-urlparser-to-authbypass-SpringSecurity",
+          "license": "blog (link + summary)",
+          "sourceId": "blog-pwnull-spring-authbypass"
+        }
+      ]
+    }
+  ]
+}
